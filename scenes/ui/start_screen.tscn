@@ -1,0 +1,65 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/start_screen.gd" id="1_start"]
+
+[node name="StartScreen" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_start")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -100.0
+offset_right = 150.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+text = "FGO 土豆兄弟"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+text = "选择从者开始原型"
+horizontal_alignment = 1
+
+[node name="ServantButtons" type="HBoxContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="SaberButton" type="Button" parent="PanelContainer/VBoxContainer/ServantButtons"]
+layout_mode = 2
+text = "Saber"
+
+[node name="ArcherButton" type="Button" parent="PanelContainer/VBoxContainer/ServantButtons"]
+layout_mode = 2
+text = "Archer"
+
+[node name="LancerButton" type="Button" parent="PanelContainer/VBoxContainer/ServantButtons"]
+layout_mode = 2
+text = "Lancer"
+
+[node name="BerserkerButton" type="Button" parent="PanelContainer/VBoxContainer/ServantButtons"]
+layout_mode = 2
+text = "Berserker"
+
+[node name="StartButton" type="Button" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+text = "开始游戏"
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/ServantButtons/SaberButton" to="." method="_on_saber_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/ServantButtons/ArcherButton" to="." method="_on_archer_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/ServantButtons/LancerButton" to="." method="_on_lancer_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/ServantButtons/BerserkerButton" to="." method="_on_berserker_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]

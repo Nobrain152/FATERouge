@@ -1,0 +1,133 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id="2_gamemanager"]
+[ext_resource type="Script" path="res://scripts/ui/start_screen.gd" id="1_start"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="5_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/enemy_spawner.tscn" id="6_spawner"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="8_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_over.tscn" id="9_gameover"]
+
+[ext_resource type="Script" path="res://scripts/arena.gd" id="10_arena"]
+
+[ext_resource type="Script" path="res://scripts/qp_drops.gd" id="11_gold"]
+[ext_resource type="Script" path="res://scripts/ui/shop.gd" id="12_shop"]
+
+[ext_resource type="Script" path="res://scripts/combat_fx.gd" id="13_fx"]
+
+[ext_resource type="Script" path="res://scripts/abilities.gd" id="14_abilities"]
+
+[ext_resource type="Script" path="res://scripts/records.gd" id="15_records"]
+
+[ext_resource type="Script" path="res://scripts/ui/level_choice.gd" id="16_choice"]
+
+[ext_resource type="Script" path="res://scripts/ui/display_settings.gd" id="17_display"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -100
+offset_right = 2400.0
+offset_bottom = 1350.0
+color = Color(0.083, 0.165, 0.224, 1)
+script = ExtResource("10_arena")
+
+[node name="CombatFX" type="Node2D" parent="."]
+script = ExtResource("13_fx")
+
+[node name="GameManager" type="Node" parent="." groups=["game_manager"]]
+script = ExtResource("2_gamemanager")
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(1200, 675)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+limit_left = 0
+limit_top = 0
+limit_right = 2400
+limit_bottom = 1350
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+limit_smoothed = true
+
+[node name="EnemySpawner" parent="." instance=ExtResource("6_spawner")]
+enemy_scene = ExtResource("5_enemy")
+
+[node name="QPDrops" type="Node2D" parent="."]
+script = ExtResource("11_gold")
+z_index = -1
+
+[node name="Shop" type="CanvasLayer" parent="."]
+layer = 40
+script = ExtResource("12_shop")
+
+[node name="Abilities" type="Node" parent="."]
+script = ExtResource("14_abilities")
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("8_pause")]
+
+[node name="Records" type="Node" parent="."]
+script = ExtResource("15_records")
+
+[node name="GameOverScreen" parent="." instance=ExtResource("9_gameover")]
+
+[node name="LevelChoice" type="CanvasLayer" parent="."]
+script = ExtResource("16_choice")
+
+[node name="StartScreen" type="CanvasLayer" parent="."]
+layer = 5
+script = ExtResource("1_start")
+
+[node name="PanelContainer" type="PanelContainer" parent="StartScreen"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -510.0
+offset_top = -370.0
+offset_right = 510.0
+offset_bottom = 370.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="StartScreen/PanelContainer"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="StartScreen/PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+theme_override_colors/font_color = Color(1, 0.85, 0.55, 1)
+text = "奥尔良战记"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="StartScreen/PanelContainer/VBoxContainer"]
+layout_mode = 2
+text = "第一特异点   ·   01 / 03   初入奥尔良\n\n消灭全部敌人，或存活 30 秒\nWASD / 方向键移动   ·   自动攻击   ·   空格释放宝具\n金色 QP 靠近拾取   ·   Esc 暂停"
+horizontal_alignment = 1
+
+[node name="Classes" type="HBoxContainer" parent="StartScreen/PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Stats" type="Label" parent="StartScreen/PanelContainer/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.55, 0.9, 0.86, 1)
+
+[node name="StartButton" type="Button" parent="StartScreen/PanelContainer/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 60)
+text = "开始战斗"
+
+[node name="DisplaySettings" type="Node" parent="."]
+script = ExtResource("17_display")
+
+[connection signal="pressed" from="StartScreen/PanelContainer/VBoxContainer/StartButton" to="StartScreen" method="_on_start_button_pressed"]
